@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Інтерактивний тест — Термічна обробка металів</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --primary: #1a365d;
+    --primary-hover: #2b4c7e;
+    --accent: #2563eb;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --border: #d1d5db;
+    --option-bg: #f9fafb;
+    --option-selected: #eff6ff;
+    --option-selected-border: #2563eb;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --success: #16a34a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  input, select {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.45;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 780px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .institution-header {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+    color: var(--text-main);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+  }
+
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+  }
+
+  .info-box ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+
+  .info-box li strong {
+    color: var(--primary);
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1.1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  .btn:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: #475569;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #334155;
+  }
+
+  /* Quiz Screen */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .progress-badge {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .timer-badge {
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+  }
+
+  .timer-badge.warning {
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+
+  .timer-badge.danger {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: #fef2f2;
+  }
+
+  .question-type-hint {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: #eff6ff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    background: var(--option-bg);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.08rem;
+    transition: all 0.15s;
+  }
+
+  .option-item:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    background: var(--option-selected);
+    border-color: var(--option-selected-border);
+    font-weight: 600;
+  }
+
+  .option-item input {
+    margin-top: 4px;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* Matching styles */
+  .matching-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 12px;
+    align-items: center;
+    background: var(--option-bg);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+
+  .match-left {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1.02rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .match-select:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  /* Result Screen */
+  .result-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 1.08rem;
+  }
+
+  .result-row:last-child {
+    border-bottom: none;
+  }
+
+  .result-label {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .result-value {
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: right;
+  }
+
+  .score-highlight {
+    text-align: center;
+    background: #eff6ff;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .score-big {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .score-sub {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  .warning-switches {
+    color: var(--danger);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 6px;
+      justify-content: flex-start;
+    }
+    .container {
+      padding: 16px 14px;
+      border-radius: 10px;
+    }
+    .institution-header {
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.22rem;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .info-box ul {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .question-text {
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+    }
+    .option-item {
+      padding: 10px 12px;
+      font-size: 1rem;
+    }
+    .match-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .result-row {
+      font-size: 0.98rem;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      border: 2px solid #000000;
+      max-width: 100%;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="institution-header">Харківський машинобудівний фаховий коледж</div>
+
+  <!-- СТАРТОВИЙ ЕКРАН -->
+  <div id="start-screen">
+    <h1>Тест: «Термічна обробка металів»</h1>
+    <p class="subtitle">Предмет: Технологія конструкційних матеріалів</p>
+
+    <div class="info-box">
+      <ul>
+        <li><strong>Кількість запитань:</strong> 11</li>
+        <li><strong>Шкала оцінювання:</strong> 26-бальна</li>
+        <li><strong>Час на запитання:</strong> 1 хвилина</li>
+        <li><strong>Контроль:</strong> фіксація виходів із вкладки</li>
+      </ul>
+    </div>
+
+    <div class="form-group">
+      <label for="student-name">Прізвище та ім'я</label>
+      <input type="text" id="student-name" placeholder="Введіть прізвище та ім'я" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="student-group">Група</label>
+      <input type="text" id="student-group" placeholder="Наприклад: М-21" autocomplete="off">
+    </div>
+
+    <div id="start-error" class="error-msg hidden">Будь ласка, заповніть прізвище, ім'я та групу.</div>
+
+    <button id="start-btn" class="btn">Почати</button>
+  </div>
+
+  <!-- ЕКРАН ПРОХОДЖЕННЯ ТЕСТУ -->
+  <div id="quiz-screen" class="hidden">
+    <div class="top-bar">
+      <div class="progress-badge" id="progress-text">1 / 11</div>
+      <div class="timer-badge" id="timer-text">01:00</div>
+    </div>
+
+    <div class="question-type-hint" id="question-hint">Оберіть одну правильну відповідь</div>
+    <div class="question-text" id="question-text"></div>
+
+    <div id="answers-container"></div>
+
+    <button id="next-btn" class="btn">Далі</button>
+  </div>
+
+  <!-- ФІНАЛЬНИЙ ЕКРАН -->
+  <div id="result-screen" class="hidden">
+    <h1>Результати тестування</h1>
+    <p class="subtitle">Предмет: Технологія конструкційних матеріалів • Тема: «Термічна обробка металів»</p>
+
+    <div class="score-highlight">
+      <div class="score-big" id="final-score">0 / 26 балів</div>
+      <div class="score-sub" id="final-percent">0% правильних відповідей</div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-row">
+        <span class="result-label">Учасник:</span>
+        <span class="result-value" id="res-name">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Група:</span>
+        <span class="result-value" id="res-group">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Дата й час завершення:</span>
+        <span class="result-value" id="res-datetime">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Підсумковий бал (26-бальна шкала):</span>
+        <span class="result-value" id="res-points">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Відсоток правильних відповідей:</span>
+        <span class="result-value" id="res-percent-row">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Кількість виходів із активної вкладки:</span>
+        <span class="result-value" id="res-switches">0</span>
+      </div>
+    </div>
+
+    <button id="print-btn" class="btn no-print">Зберегти звіт / Друк у PDF</button>
+    <button id="restart-btn" class="btn btn-secondary no-print">Пройти тест повторно</button>
+  </div>
+</div>
+
+<script>
+  // База запитань строго за наданим файлом (без змін)
+  const RAW_QUESTIONS = [
+    {
+      id: 1,
+      type: "single",
+      text: "Оберіть вид відпалу  для усунення дендритної ліквації та вирівнювання хімічного складу у виливках та зливках хромонікелевих сталей",
+      options: [
+        { id: "А", text: "Повний відпал" },
+        { id: "Б", text: "Неповний відпал" },
+        { id: "В", text: "Дифузійний (гомогенізаційний) відпал" },
+        { id: "Г", text: "Рекристалізаційний відпал" }
+      ],
+      correct: ["В"]
+    },
+    {
+      id: 2,
+      type: "single",
+      text: "Призначте  температурний режим повного відпалу сталі  з вмістом вуглецю 0.45%",
+      options: [
+        { id: "А", text: "Нагрівання на 30–50 °C вище від лініїGS(A3) з повільним охолодженням" },
+        { id: "Б", text: "Нагрівання на 30–50 °C вище від лініїPSK(A1) з повільним охолодженням" },
+        { id: "В", text: "Нагрівання нижче від лініїPSK(A1) на 50–100 °C" },
+        { id: "Г", text: "Нагрівання на 30–50 °C вище від лініїSE(Acm) з прискореним охолодженням" }
+      ],
+      correct: ["А"]
+    },
+    {
+      id: 3,
+      type: "single",
+      text: "Оберіть операцію попередньої термічної обробки для зняття наклепування холоднодеформованої сталі з вмістом вуглецю 0.1%",
+      options: [
+        { id: "А", text: "Відпал повний" },
+        { id: "Б", text: "Відпал сфероідизуючий" },
+        { id: "В", text: "Відпал дифузійний" },
+        { id: "Г", text: "Відпал рекристалізаційний" }
+      ],
+      correct: ["Г"]
+    },
+    {
+      id: 4,
+      type: "single",
+      text: "Сталь з вмістом вуглецю 1.2 %  була нагріта до температури Асm +400С , витримана при цій температурі та охолоджена на повітрі. Як називається описана  операція  та яку структуру слід очікувати після такої термічної обробки  ?",
+      options: [
+        { id: "А", text: "Відпал дифузійний, ферит + перліт" },
+        { id: "Б", text: "Відпал сфероідизуючий, перліт зернистий" },
+        { id: "В", text: "Нормалізація. перліт" },
+        { id: "Г", text: "Нормалізація, перліт+ цементит вторинний" }
+      ],
+      correct: ["Г"]
+    },
+    {
+      id: 5,
+      type: "single",
+      text: "Чим відрізняється нормалізація доевтектоїдної сталі від повного відпалу?",
+      options: [
+        { id: "А", text: "Температурою нагрівання" },
+        { id: "Б", text: "Швидкістю нагрівання" },
+        { id: "В", text: "Тривалістю витримування при заданій температурі" },
+        { id: "Г", text: "Способом охолодження" }
+      ],
+      correct: ["А"]
+    },
+    {
+      id: 6,
+      type: "single",
+      text: "Яку температуру гартування встановлюють для доевтектоїдної сталі за діаграмою «Залізо – цементит»?",
+      options: [
+        { id: "А", text: "На 30–50 °C нижче від точкиA1" },
+        { id: "Б", text: "На 30–50 °C вище від критичної точкиAc3(лініяGS)" },
+        { id: "В", text: "Між точкамиAc1таAc3" },
+        { id: "Г", text: "На 100–150 °C вище від лінії солідусу" }
+      ],
+      correct: ["Б"]
+    },
+    {
+      id: 7,
+      type: "single",
+      text: "Який вид відпускання застосовують для пружин, ресор",
+      options: [
+        { id: "А", text: "Низьке відпускання (150–250 °C) — утворюється мартенсит відпускання." },
+        { id: "Б", text: "Середнє відпускання (350–500 °C) — утворюється троостит відпускання" },
+        { id: "В", text: "Високе відпускання (500–680 °C) — утворюється сорбіт відпускання." },
+        { id: "Г", text: "Відпускання при 850 °C – утворюється ледебурит." }
+      ],
+      correct: ["Б"]
+    },
+    {
+      id: 8,
+      type: "single",
+      text: "Доевтектоїдну сталь (0,65 % C) піддали повному гартуванню замість повного відпалу, але забули зробити відпускання. Який комплекс властивостей отримає деталь?",
+      options: [
+        { id: "А", text: "Високу ударну в'язкість та низьку твердість" },
+        { id: "Б", text: "Високу твердість через утворення мартенситної структури та значні внутрішні напруження" },
+        { id: "В", text: "Структуру фериту та зернистого перліту з мінімальними напруженнями" },
+        { id: "Г", text: "Підвищену пластичність без зміни міцності" }
+      ],
+      correct: ["Б"]
+    },
+    {
+      id: 9,
+      type: "multiple",
+      text: "Оберіть усі правильні твердження щодо критичних точок і ліній діаграми стану «Залізо — цементит» під час термічної обробки вуглецевих сталей:",
+      options: [
+        { id: "1", text: "КрапкаA1(лініяPSK, 727 °C) відповідає евтектоїдному перетворенню (перліт)↔аустеніт)" },
+        { id: "2", text: "ЛініяGS(A3) визначає верхню температурну межу для повного загартовування доевтектоїдних сталей" },
+        { id: "3", text: "ЛініяSE(Acm) визначає розчинність вуглецю вγ-залізі (аустеніті)" },
+        { id: "4", text: "Крапка 1147 °C (лініяECF) відповідає евтектоїдному перетворенню сталей" }
+      ],
+      correct: ["1", "2", "3"]
+    },
+    {
+      id: 10,
+      type: "multiple",
+      text: "Оберіть усі правильні твердження щодо нормалізації доевтектоїдних та заевтектоїдних сталей:",
+      options: [
+        { id: "1", text: "Для доевтектоїдних сталей нормалізацію проводять за тих самих температур, що й повний відпал (на 30–50 °C вище відAc3), але охолоджують на повітрі" },
+        { id: "2", text: "Після нормалізації утворюється дрібніша структура (сорбіт або тонкопластинчастий перліт), ніж після пічного відпалу" },
+        { id: "3", text: "Нормалізація завжди призводить до утворення чистого мартенситу у вуглецевих сталях без легування" },
+        { id: "4", text: "Для заевтектоїдних сталей нормалізація може використовуватися для зменшення або усунення сітки вторинного цементиту перед подальшою обробкою" }
+      ],
+      correct: ["1", "2", "4"]
+    },
+    {
+      id: 11,
+      type: "matching",
+      text: "Встановіть відповідність між операціями термічної обробки сталі з 0,45% вуглецю та її структурним станом після виконання цих операцій",
+      leftItems: [
+        { id: "1", text: "1 Нормалізація" },
+        { id: "2", text: "2 Відпал дифузійний" },
+        { id: "3", text: "3 Гартування" },
+        { id: "4", text: "4 Гартування + відпускання високе" }
+      ],
+      rightItems: [
+        { id: "А", text: "Сорбіт відпускання" },
+        { id: "Б", text: "(Ферит+ перліт) дрібнозернистий" },
+        { id: "В", text: "Мартенсит" },
+        { id: "Г", text: "(Ферит+ перліт) крупнозернистий" }
+      ],
+      correctMap: {
+        "1": "Б",
+        "2": "Г",
+        "3": "В",
+        "4": "А"
+      }
+    }
+  ];
+
+  const STORAGE_KEY = "khmk_to_metaliv_test_state_v1";
+  const QUESTION_TIME_LIMIT = 60; // 1 хвилина на запитання
+  const MAX_SCORE = 26;
+
+  // Захист від копіювання та контекстного меню
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("copy", e => e.preventDefault());
+  document.addEventListener("cut", e => e.preventDefault());
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p", "a", "x"].includes(e.key.toLowerCase())) {
+      if (e.key.toLowerCase() === "p" && !document.getElementById("result-screen").classList.contains("hidden")) {
+        return; // Дозволити друк лише на фінальному екрані
+      }
+      if (document.activeElement && (document.activeElement.tagName === "INPUT")) {
+        return;
+      }
+      e.preventDefault();
+    }
+  });
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  let state = {
+    status: "start", // start | active | finished
+    studentName: "",
+    studentGroup: "",
+    questions: [],
+    currentIndex: 0,
+    timeLeft: QUESTION_TIME_LIMIT,
+    tabSwitches: 0,
+    answers: {}, // { questionId: userAnswer }
+    finishedAt: null
+  };
+
+  let timerInterval = null;
+
+  // Елементи DOM
+  const startScreen = document.getElementById("start-screen");
+  const quizScreen = document.getElementById("quiz-screen");
+  const resultScreen = document.getElementById("result-screen");
+
+  const nameInput = document.getElementById("student-name");
+  const groupInput = document.getElementById("student-group");
+  const startError = document.getElementById("start-error");
+  const startBtn = document.getElementById("start-btn");
+
+  const progressText = document.getElementById("progress-text");
+  const timerText = document.getElementById("timer-text");
+  const questionHint = document.getElementById("question-hint");
+  const questionText = document.getElementById("question-text");
+  const answersContainer = document.getElementById("answers-container");
+  const nextBtn = document.getElementById("next-btn");
+
+  const printBtn = document.getElementById("print-btn");
+  const restartBtn = document.getElementById("restart-btn");
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.status) {
+          state = parsed;
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // Відстеження виходу з активної вкладки
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.status === "active") {
+      state.tabSwitches += 1;
+      saveState();
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    if (state.status === "active") {
+      // Фіксуємо лише якщо не спрацював visibilitychange одночасно
+      if (!document.hidden) {
+        state.tabSwitches += 1;
+        saveState();
+      }
+    }
+  });
+
+  function buildShuffledQuestions() {
+    const shuffledQ = shuffleArray(RAW_QUESTIONS);
+    return shuffledQ.map(q => {
+      if (q.type === "single" || q.type === "multiple") {
+        return {
+          ...q,
+          shuffledOptions: shuffleArray(q.options)
+        };
+      } else if (q.type === "matching") {
+        return {
+          ...q,
+          shuffledLeft: shuffleArray(q.leftItems),
+          shuffledRight: shuffleArray(q.rightItems)
+        };
+      }
+      return q;
+    });
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, "0");
+    const s = (sec % 60).toString().padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function updateTimerDisplay() {
+    timerText.textContent = formatTime(state.timeLeft);
+    timerText.classList.remove("warning", "danger");
+    if (state.timeLeft <= 10) {
+      timerText.classList.add("danger");
+    } else if (state.timeLeft <= 20) {
+      timerText.classList.add("warning");
+    }
+  }
+
+  function startQuestionTimer() {
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      if (state.status !== "active") {
+        clearInterval(timerInterval);
+        return;
+      }
+      state.timeLeft -= 1;
+      saveState();
+      updateTimerDisplay();
+      if (state.timeLeft <= 0) {
+        clearInterval(timerInterval);
+        goToNextQuestion();
+      }
+    }, 1000);
+  }
+
+  function renderCurrentQuestion() {
+    const total = state.questions.length;
+    const q = state.questions[state.currentIndex];
+    progressText.textContent = `${state.currentIndex + 1} / ${total}`;
+    nextBtn.textContent = (state.currentIndex === total - 1) ? "Завершити тест" : "Далі";
+
+    // Очищаємо номер на початку тексту запитання (якщо є), щоб при перемішуванні не плутати студента
+    const cleanText = q.text.replace(/^\d+[\.\s]+/, "");
+    questionText.textContent = cleanText;
+
+    answersContainer.innerHTML = "";
+    const savedAns = state.answers[q.id];
+
+    if (q.type === "single") {
+      questionHint.textContent = "Оберіть одну правильну відповідь";
+      const list = document.createElement("div");
+      list.className = "options-list";
+
+      q.shuffledOptions.forEach(opt => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+        if (savedAns === opt.id) label.classList.add("selected");
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q_${q.id}`;
+        input.value = opt.id;
+        input.checked = (savedAns === opt.id);
+
+        input.addEventListener("change", () => {
+          state.answers[q.id] = opt.id;
+          saveState();
+          list.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+          label.classList.add("selected");
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt.text;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+
+      answersContainer.appendChild(list);
+    } else if (q.type === "multiple") {
+      questionHint.textContent = "Оберіть кілька правильних відповідей";
+      const list = document.createElement("div");
+      list.className = "options-list";
+      const currentSelected = Array.isArray(savedAns) ? savedAns : [];
+
+      q.shuffledOptions.forEach(opt => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+        if (currentSelected.includes(opt.id)) label.classList.add("selected");
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = opt.id;
+        input.checked = currentSelected.includes(opt.id);
+
+        input.addEventListener("change", () => {
+          let arr = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+          if (input.checked) {
+            if (!arr.includes(opt.id)) arr.push(opt.id);
+            label.classList.add("selected");
+          } else {
+            arr = arr.filter(x => x !== opt.id);
+            label.classList.remove("selected");
+          }
+          state.answers[q.id] = arr;
+          saveState();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt.text;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+
+      answersContainer.appendChild(list);
+    } else if (q.type === "matching") {
+      questionHint.textContent = "Установіть відповідність для кожного рядка";
+      const grid = document.createElement("div");
+      grid.className = "matching-grid";
+      const currentMap = (savedAns && typeof savedAns === "object") ? { ...savedAns } : {};
+
+      q.shuffledLeft.forEach(leftItem => {
+        const row = document.createElement("div");
+        row.className = "match-row";
+
+        const leftDiv = document.createElement("div");
+        leftDiv.className = "match-left";
+        // Видаляємо початкову цифру "1 ", "2 " при перемішуванні
+        leftDiv.textContent = leftItem.text.replace(/^\d+\s+/, "");
+
+        const select = document.createElement("select");
+        select.className = "match-select";
+
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = "— Оберіть відповідність —";
+        select.appendChild(defaultOpt);
+
+        q.shuffledRight.forEach(rightItem => {
+          const opt = document.createElement("option");
+          opt.value = rightItem.id;
+          opt.textContent = rightItem.text;
+          if (currentMap[leftItem.id] === rightItem.id) {
+            opt.selected = true;
+          }
+          select.appendChild(opt);
+        });
+
+        select.addEventListener("change", () => {
+          const updated = (state.answers[q.id] && typeof state.answers[q.id] === "object")
+            ? { ...state.answers[q.id] }
+            : {};
+          updated[leftItem.id] = select.value;
+          state.answers[q.id] = updated;
+          saveState();
+        });
+
+        row.appendChild(leftDiv);
+        row.appendChild(select);
+        grid.appendChild(row);
+      });
+
+      answersContainer.appendChild(grid);
+    }
+  }
+
+  function goToNextQuestion() {
+    clearInterval(timerInterval);
+    if (state.currentIndex < state.questions.length - 1) {
+      state.currentIndex += 1;
+      state.timeLeft = QUESTION_TIME_LIMIT;
+      saveState();
+      renderCurrentQuestion();
+      startQuestionTimer();
+    } else {
+      finishTest();
+    }
+  }
+
+  function calculateResults() {
+    // Оцінювання:
+    // 8 питань single по 1 первинному балу = 8
+    // 2 питання multiple (по 3 правильні варіанти; часткове нарахування пропорційно, без штрафу за 0, з відніманням за хибні, мін 0) = по 1 первинному балу -> 2
+    // 1 питання matching (4 пари по 0.25 бала) = 1 первинний бал -> 1
+    // Загальний первинний максимум = 11 балів -> автоматичний перерахунок у 26-бальну шкалу.
+    let earnedRaw = 0;
+    const totalRaw = RAW_QUESTIONS.length; // 11
+
+    RAW_QUESTIONS.forEach(q => {
+      const userAns = state.answers[q.id];
+      if (!userAns) return;
+
+      if (q.type === "single") {
+        if (userAns === q.correct[0]) {
+          earnedRaw += 1;
+        }
+      } else if (q.type === "multiple") {
+        if (Array.isArray(userAns)) {
+          const correctSet = new Set(q.correct);
+          let hits = 0;
+          let wrong = 0;
+          userAns.forEach(val => {
+            if (correctSet.has(val)) hits += 1;
+            else wrong += 1;
+          });
+          const qFraction = Math.max(0, (hits - wrong) / q.correct.length);
+          earnedRaw += qFraction;
+        }
+      } else if (q.type === "matching") {
+        if (typeof userAns === "object") {
+          const keys = Object.keys(q.correctMap);
+          let matched = 0;
+          keys.forEach(k => {
+            if (userAns[k] === q.correctMap[k]) {
+              matched += 1;
+            }
+          });
+          earnedRaw += matched / keys.length;
+        }
+      }
+    });
+
+    const percent = Math.round((earnedRaw / totalRaw) * 100);
+    const scaledScore = Math.round((earnedRaw / totalRaw) * MAX_SCORE * 10) / 10;
+
+    return {
+      scaledScore,
+      percent
+    };
+  }
+
+  function finishTest() {
+    clearInterval(timerInterval);
+    state.status = "finished";
+    if (!state.finishedAt) {
+      const now = new Date();
+      state.finishedAt = now.toLocaleString("uk-UA", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    saveState();
+    showResultScreen();
+  }
+
+  function showStartScreen() {
+    startScreen.classList.remove("hidden");
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+  }
+
+  function showQuizScreen() {
+    startScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    resultScreen.classList.add("hidden");
+    renderCurrentQuestion();
+    startQuestionTimer();
+  }
+
+  function showResultScreen() {
+    startScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+
+    const { scaledScore, percent } = calculateResults();
+    document.getElementById("final-score").textContent = `${scaledScore} / ${MAX_SCORE} балів`;
+    document.getElementById("final-percent").textContent = `${percent}% правильних відповідей`;
+
+    document.getElementById("res-name").textContent = state.studentName;
+    document.getElementById("res-group").textContent = state.studentGroup;
+    document.getElementById("res-datetime").textContent = state.finishedAt;
+    document.getElementById("res-points").textContent = `${scaledScore} із ${MAX_SCORE}`;
+    document.getElementById("res-percent-row").textContent = `${percent}%`;
+
+    const swEl = document.getElementById("res-switches");
+    swEl.textContent = state.tabSwitches;
+    if (state.tabSwitches > 0) {
+      swEl.classList.add("warning-switches");
+    } else {
+      swEl.classList.remove("warning-switches");
+    }
+  }
+
+  startBtn.addEventListener("click", () => {
+    const nameVal = nameInput.value.trim();
+    const groupVal = groupInput.value.trim();
+    if (!nameVal || !groupVal) {
+      startError.classList.remove("hidden");
+      return;
+    }
+    startError.classList.add("hidden");
+
+    state = {
+      status: "active",
+      studentName: nameVal,
+      studentGroup: groupVal,
+      questions: buildShuffledQuestions(),
+      currentIndex: 0,
+      timeLeft: QUESTION_TIME_LIMIT,
+      tabSwitches: 0,
+      answers: {},
+      finishedAt: null
+    };
+    saveState();
+    showQuizScreen();
+  });
+
+  nextBtn.addEventListener("click", () => {
+    goToNextQuestion();
+  });
+
+  printBtn.addEventListener("click", () => {
+    window.print();
+  });
+
+  restartBtn.addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state = {
+      status: "start",
+      studentName: "",
+      studentGroup: "",
+      questions: [],
+      currentIndex: 0,
+      timeLeft: QUESTION_TIME_LIMIT,
+      tabSwitches: 0,
+      answers: {},
+      finishedAt: null
+    };
+    nameInput.value = "";
+    groupInput.value = "";
+    showStartScreen();
+  });
+
+  // Ініціалізація при завантаженні сторінки (відновлення з localStorage)
+  window.addEventListener("DOMContentLoaded", () => {
+    const hasSaved = loadState();
+    if (hasSaved && state.status === "active" && state.questions.length > 0) {
+      showQuizScreen();
+    } else if (hasSaved && state.status === "finished") {
+      showResultScreen();
+    } else {
+      showStartScreen();
+    }
+  });
+</script>
+</body>
+</html>
